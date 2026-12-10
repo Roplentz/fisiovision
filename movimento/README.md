@@ -16,10 +16,10 @@ O ângulo é calculado em 2D no plano da imagem a partir de três pontos (ex.: q
 
 ## Publicação
 
-O workflow `.github/workflows/pages-movimento.yml` publica **somente esta pasta** no GitHub Pages. Uma vez, em *Settings → Pages → Build and deployment → Source*, escolha **GitHub Actions**. A câmera ao vivo exige https, por isso funciona no endereço do Pages e não no arquivo aberto localmente.
+O workflow `.github/workflows/pages-movimento.yml` publica **somente esta pasta** no GitHub Pages. Uma vez, em *Settings → Pages → Build and deployment → Source*, escolha **GitHub Actions**. A câmera ao vivo exige https, por isso funciona no endereço do Pages (raiz do site, pois só esta pasta é publicada) e não no arquivo aberto localmente.
 
 ## Limites
 
 Protótipo experimental, sem validação clínica. Os relatórios Keraal deste repositório mostram que ângulos 2D de pose podem divergir muito conforme a vista e o exercício: posicione a câmera perpendicular ao plano do movimento. Não substitui goniometria manual nem avaliação profissional.
 
-Endereço: https://roplentz.github.io/fisiovision/movimento/
+Endereço: https://roplentz.github.io/fisiovision/
