@@ -23,8 +23,8 @@ jobs:
     env:
       MEDIA_ID: ${{ inputs.media_id || 'wikimedia-pilates-hundred-2018' }}
     steps:
-      - uses: actions/checkout@v4
-      - uses: actions/setup-node@v4
+      - uses: actions/checkout@v7
+      - uses: actions/setup-node@v7
         with:
           node-version: 22
       - name: Download licensed media and create provenance
@@ -39,7 +39,7 @@ jobs:
           sha256sum "$FILE"
           node -e 'const fs=require("fs");const p="data/open-media/"+process.env.MEDIA_ID+"/DOWNLOAD.json";const x=JSON.parse(fs.readFileSync(p));if(!x.integrityVerified||x.bytes<1000)process.exit(1);console.log(JSON.stringify(x))'
       - name: Store temporary research artifact
-        uses: actions/upload-artifact@v4
+        uses: actions/upload-artifact@v7
         with:
           name: open-media-${{ env.MEDIA_ID }}
           path: data/open-media/${{ env.MEDIA_ID }}/

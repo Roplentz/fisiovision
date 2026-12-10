@@ -16,11 +16,11 @@ jobs:
     runs-on: ubuntu-latest
     timeout-minutes: 20
     steps:
-      - uses: actions/checkout@v4
-      - uses: actions/setup-node@v4
+      - uses: actions/checkout@v7
+      - uses: actions/setup-node@v7
         with:
           node-version: 22
-      - uses: actions/setup-python@v5
+      - uses: actions/setup-python@v7
         with:
           python-version: "3.11"
       - name: Install video tooling
@@ -36,7 +36,7 @@ jobs:
           test "$(find outputs/open-hundred-segments -name 'segment-*.mp4' | wc -l)" -ge 18
           file outputs/open-hundred-segments/contact-sheet-all-segments.jpg
           node -e 'const r=require("./outputs/open-hundred-segments/segments.json");if(r.segments.length<18||r.segments.some(x=>x.bytes<1000||!x.sha256.startsWith("sha256:")))process.exit(1);console.log(JSON.stringify({segments:r.segments.length,duration:r.sourceDurationSeconds,totalBytes:r.segments.reduce((a,x)=>a+x.bytes,0)}))'
-      - uses: actions/upload-artifact@v4
+      - uses: actions/upload-artifact@v7
         with:
           name: open-hundred-numbered-segments
           path: outputs/open-hundred-segments/
