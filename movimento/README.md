@@ -3,16 +3,23 @@
 Protótipo de visão computacional para academias e clínicas de fisioterapia, em uma única página (`index.html`).
 
 - **Entrada:** câmera ao vivo, vídeo gravado na hora ou vídeo escolhido da galeria.
-- **Modo Academia:** agachamento, levantamento terra, rosca bíceps, desenvolvimento, remada, flexão de braço.
-- **Modo Clínica:** flexão e abdução de ombro, flexão de cotovelo, joelho e quadril, teste de sentar e levantar.
-- **Leituras:** contagem de repetições, duração de cada fase, amplitude por repetição, pico de ADM e % da referência AAOS, variação de ritmo.
-- **Saídas:** gráfico de ângulo, tabela por repetição, histórico local com comparação, PDF e CSV.
+- **Modo Academia:** agachamento (de lado e de frente), levantamento terra, rosca bíceps, desenvolvimento, remada, flexão de braço.
+- **Modo Clínica:** flexão e abdução de ombro, flexão de cotovelo, joelho e quadril, sentar e levantar; testes TUG, apoio unipodal e marcha.
+- **Leituras:** repetições, tempo por fase, amplitude, pico de ADM e % da referência AAOS, velocidade angular (°/s) e, com a altura informada, velocidade da barra estimada (m/s) e perda de velocidade na série.
+- **Técnica e compensações por repetição** (verde/âmbar/vermelho, nota indicativa 0–100): inclinação do tronco, balanço do tronco, alinhamento na flexão de braço, quadril subindo antes do ombro no terra, valgo do joelho (FPPA, vista frontal), deslocamento lateral do quadril, elevação do ombro, compensação da coxa/braço e controle da fase excêntrica.
+- **Simetria:** índice esquerdo × direito no mesmo vídeo (vista frontal) ou comparando com a última sessão do outro lado.
+- **Dados da sessão:** carga, série, PSE; dor antes/depois (EVA), meta de amplitude; altura para calibrar metros.
+- **Evolução:** gráfico por pessoa, exercício e medida, com histórico comparado à sessão anterior.
+- **Prescrição para casa:** link com a prescrição (séries × reps × vezes/semana, orientações); no celular do paciente, o app mostra a adesão da semana e gera um resumo para enviar ao profissional. O link carrega os dados no próprio endereço (#rx=…), sem servidor.
+- **Saídas:** PDF, CSV e resumo em texto.
+
+Arquivos: `index.html` (interface), `app.js` (câmera, interface, histórico, PDF), `core.js` (análise pura, testável em Node), `sw.js`, `manifest.webmanifest`, `icons/`.
 
 ## Como funciona
 
 MediaPipe Pose Landmarker (`@mediapipe/tasks-vision` 1.2.3, via jsDelivr) roda no navegador; o modelo vem do repositório público do Google. O vídeo não sai do aparelho. O histórico fica no `localStorage` do navegador.
 
-O ângulo é calculado em 2D no plano da imagem a partir de três pontos (ex.: quadril–joelho–tornozelo), suavizado e passado a um detector de extremos com histerese, que conta uma repetição a cada ciclo posição inicial → ponto de trabalho → posição inicial com amplitude mínima por exercício.
+O ângulo é calculado em 2D no plano da imagem (ou, no agachamento de frente, a altura do quadril em % da perna) a partir de três pontos (ex.: quadril–joelho–tornozelo), suavizado e passado a um detector de extremos com histerese, que conta uma repetição a cada ciclo posição inicial → ponto de trabalho → posição inicial com amplitude mínima por exercício.
 
 ## Instalar no celular (PWA)
 

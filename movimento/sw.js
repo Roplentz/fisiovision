@@ -1,8 +1,8 @@
 // Service worker do FisioVision Movimento.
 // Página: rede primeiro (atualizações chegam logo), cache se estiver offline.
 // Bibliotecas e modelo de pose (URLs com versão fixa): cache primeiro, para abrir rápido e funcionar sem internet.
-const VERSAO = 'movimento-v1';
-const SHELL = ['./', './index.html', './manifest.webmanifest', './icons/icon-192.png', './icons/icon-512.png', './icons/maskable-512.png', './icons/apple-touch-icon.png'];
+const VERSAO = 'movimento-v2';
+const SHELL = ['./', './index.html', './app.js', './core.js', './manifest.webmanifest', './icons/icon-192.png', './icons/icon-512.png', './icons/maskable-512.png', './icons/apple-touch-icon.png'];
 const EXTERNOS = ['https://cdn.jsdelivr.net/', 'https://storage.googleapis.com/mediapipe-models/', 'https://cdnjs.cloudflare.com/', 'https://fonts.googleapis.com/', 'https://fonts.gstatic.com/'];
 
 self.addEventListener('install', (e) => {
