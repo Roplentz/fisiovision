@@ -4,6 +4,14 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <meta name="robots" content="noindex">
+<meta name="theme-color" content="#009DA6">
+<link rel="manifest" href="manifest.webmanifest">
+<link rel="icon" type="image/png" sizes="192x192" href="icons/icon-192.png">
+<link rel="apple-touch-icon" href="icons/apple-touch-icon.png">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-title" content="Movimento">
+<meta name="apple-mobile-web-app-status-bar-style" content="default">
 <title>Análise de movimento por câmera</title>
 <meta name="claude:search" content="Protótipo de visão computacional para academias e clínicas de fisioterapia. A pessoa grava ou envia um vídeo, ou usa a câmera ao vivo, e o app desenha o esqueleto, conta repetições, mede o tempo de cada fase e a amplitude articular. Visual claro em verde-azulado, com gráfico de ângulo, tabela por repetição, histórico e relatório em PDF.">
 <link rel="preconnect" href="https://fonts.googleapis.com">
@@ -35,15 +43,21 @@ h1,h2{line-height:1.08;text-wrap:balance;margin:0}h1{font-size:clamp(26px,3.6vw,
 .seg{display:inline-flex;border:1px solid var(--line);border-radius:12px;padding:4px;background:var(--card)}
 .seg button{min-height:44px;padding:0 18px;border:0;border-radius:9px;background:none;color:var(--ink);font:600 15px Inter,sans-serif;cursor:pointer}
 .seg button[aria-selected=true]{background:var(--teal);color:#fff}
+.topr{display:grid;gap:10px;justify-items:end}.inst{font-size:13px;color:var(--mut);margin:0;max-width:34ch;text-align:right}
+@media(max-width:600px){.topr{justify-items:start}.inst{text-align:left}}
 </style>
 <header class="band top">
   <div>
     <h1>Análise de movimento por câmera</h1>
     <p>Grave de lado, envie o vídeo ou use a câmera ao vivo. O app conta repetições, mede o tempo de cada fase e a amplitude articular — tudo processado no próprio aparelho.</p>
   </div>
-  <div class="seg" role="tablist" aria-label="Modo">
-    <button role="tab" id="mAcad" aria-selected="true">Academia</button>
-    <button role="tab" id="mClin" aria-selected="false">Clínica</button>
+  <div class="topr">
+    <div class="seg" role="tablist" aria-label="Modo">
+      <button role="tab" id="mAcad" aria-selected="true">Academia</button>
+      <button role="tab" id="mClin" aria-selected="false">Clínica</button>
+    </div>
+    <button class="btn pri" id="bInst" hidden>Instalar app</button>
+    <p class="inst" id="iosInst" hidden>No iPhone: toque em Compartilhar e depois em <b>Adicionar à Tela de Início</b>.</p>
   </div>
 </header>
 
@@ -446,6 +460,12 @@ $('hist').onclick=e=>{const id=e.target.dataset?.del;if(!id)return;store.set(sto
 try{const m=localStorage.getItem('fvmov-modo');if(m==='clin')modo='clin'}catch{}
 setModo(modo);hist();
 $('kpis').innerHTML=['repetições','duração média','fases','amplitude média','ângulo-alvo','variação'].map(l=>`<div class="kpi"><b>–</b><span>${l}</span></div>`).join('');
+let instEv=null;const standalone=matchMedia('(display-mode: standalone)').matches||navigator.standalone===true;
+window.addEventListener('beforeinstallprompt',e=>{e.preventDefault();instEv=e;if(!standalone)$('bInst').hidden=false});
+$('bInst').onclick=async()=>{if(!instEv)return;instEv.prompt();try{await instEv.userChoice}catch{}instEv=null;$('bInst').hidden=true};
+window.addEventListener('appinstalled',()=>{$('bInst').hidden=true;msg('App instalado na tela inicial.')});
+if(!standalone&&/iphone|ipad|ipod/i.test(navigator.userAgent))$('iosInst').hidden=false;
+if('serviceWorker' in navigator&&(location.protocol==='https:'||location.hostname==='localhost'))navigator.serviceWorker.register('./sw.js').catch(()=>{});
 window.addEventListener('error',e=>status('Erro: '+e.message));window.addEventListener('unhandledrejection',e=>status('Erro: '+(e.reason?.message||e.reason)));
 }
 }

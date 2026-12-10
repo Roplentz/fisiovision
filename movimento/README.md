@@ -14,6 +14,12 @@ MediaPipe Pose Landmarker (`@mediapipe/tasks-vision` 1.2.3, via jsDelivr) roda n
 
 O ângulo é calculado em 2D no plano da imagem a partir de três pontos (ex.: quadril–joelho–tornozelo), suavizado e passado a um detector de extremos com histerese, que conta uma repetição a cada ciclo posição inicial → ponto de trabalho → posição inicial com amplitude mínima por exercício.
 
+## Instalar no celular (PWA)
+
+O app é instalável: no Android (Chrome), toque em **Instalar app** no topo da página ou em *⋮ → Instalar app*; no iPhone (Safari), *Compartilhar → Adicionar à Tela de Início*. Depois do primeiro uso com internet, o `sw.js` guarda a página, as bibliotecas e o modelo de pose, e a análise funciona sem conexão.
+
+Arquivos: `manifest.webmanifest`, `sw.js` e `icons/`. Ao mudar o `index.html`, aumente `VERSAO` no `sw.js` para limpar o cache antigo.
+
 ## Publicação
 
 O workflow `.github/workflows/pages-movimento.yml` publica **somente esta pasta** no GitHub Pages. Uma vez, em *Settings → Pages → Build and deployment → Source*, escolha **GitHub Actions**. A câmera ao vivo exige https, por isso funciona no endereço do Pages (raiz do site, pois só esta pasta é publicada) e não no arquivo aberto localmente.
