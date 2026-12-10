@@ -21,3 +21,5 @@ O workflow `.github/workflows/pages-movimento.yml` publica **somente esta pasta*
 ## Limites
 
 Protótipo experimental, sem validação clínica. Os relatórios Keraal deste repositório mostram que ângulos 2D de pose podem divergir muito conforme a vista e o exercício: posicione a câmera perpendicular ao plano do movimento. Não substitui goniometria manual nem avaliação profissional.
+
+Endereço: https://roplentz.github.io/fisiovision/movimento/
