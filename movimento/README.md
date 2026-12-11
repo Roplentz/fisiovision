@@ -11,9 +11,16 @@ Protótipo de visão computacional para academias e clínicas de fisioterapia, e
 - **Dados da sessão:** carga, série, PSE; dor antes/depois (EVA), meta de amplitude; altura para calibrar metros.
 - **Evolução:** gráfico por pessoa, exercício e medida, com histórico comparado à sessão anterior.
 - **Prescrição para casa:** link com a prescrição (séries × reps × vezes/semana, orientações); no celular do paciente, o app mostra a adesão da semana e gera um resumo para enviar ao profissional. O link carrega os dados no próprio endereço (#rx=…), sem servidor.
-- **Saídas:** PDF, CSV e resumo em texto.
+- **Fases de cada repetição:** início, ida (concêntrica ou excêntrica, conforme o exercício), pausa no pico e volta; movimentos incompletos no começo e no fim do vídeo são descartados.
+- **Painel ao vivo:** faixa de fases, velocidade agora, lista numerada (ângulo-alvo, tronco vs início, deslocamento do quadril, altura da barra) com os mesmos números desenhados no corpo, linha de referência e trajetória da barra.
+- **Repetições:** cartões com nota e um segmento por checagem; ao tocar, mostra os números e as checagens daquela repetição e posiciona o vídeo nela.
+- **Gráfico duplo:** deslocamento da barra em cm (com altura informada) ou ângulo, faixa de velocidade (subindo/descendo), pausa no pico destacada, cursor sincronizado e toque para ir ao instante.
+- **Correção principal:** a checagem que mais pesa na série, com valor medido e alvo.
+- **Vídeo com marcações (9:16):** painel em cima e vídeo com esqueleto embaixo, gravado no próprio navegador (MP4 ou WebM).
+- **Análise quadro a quadro:** 30 ou 15 quadros por segundo, independentemente da velocidade do aparelho.
+- **Saídas:** PDF, CSV, resumo em texto e vídeo com marcações.
 
-Arquivos: `index.html` (interface), `app.js` (câmera, interface, histórico, PDF), `core.js` (análise pura, testável em Node), `sw.js`, `manifest.webmanifest`, `icons/`.
+Arquivos: `index.html` (interface), `app.js` (câmera, interface, histórico, PDF), `painel.js` (painel do vídeo exportado), `core.js` (análise pura, testável em Node), `sw.js`, `manifest.webmanifest`, `icons/`.
 
 ## Como funciona
 

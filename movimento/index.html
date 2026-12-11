@@ -22,7 +22,7 @@
    PICTURE o palco do vídeo com esqueleto e arco do ângulo; vazio, um boneco com goniômetro
    COLOUR branco, tinta quase preta, teal #009DA6 dominante, âmbar para atenção, magenta para corrigir
    TYPE Inter 400–700, números tabulares; LAYOUT palco à esquerda, leituras à direita, empilha no celular */
-:root{color-scheme:light dark;--bg:light-dark(#ffffff,#0c1416);--ink:light-dark(#0f1f22,#e4eff0);--mut:light-dark(#566b6e,#93a9ac);--teal:light-dark(#009DA6,#27c0c9);--tealS:light-dark(#e6f5f6,#10292c);--line:light-dark(#d6e5e6,#22393c);--amb:light-dark(#b97f00,#f0a500);--mag:light-dark(#c22d63,#ef5b8f);--card:light-dark(#f5fafa,#111d20)}
+:root{color-scheme:light dark;--lil:light-dark(#7b6fd6,#b3a6ff);--bg:light-dark(#ffffff,#0c1416);--ink:light-dark(#0f1f22,#e4eff0);--mut:light-dark(#566b6e,#93a9ac);--teal:light-dark(#009DA6,#27c0c9);--tealS:light-dark(#e6f5f6,#10292c);--line:light-dark(#d6e5e6,#22393c);--amb:light-dark(#b97f00,#f0a500);--mag:light-dark(#c22d63,#ef5b8f);--card:light-dark(#f5fafa,#111d20)}
 :root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
 *{box-sizing:border-box;min-width:0}[hidden]{display:none!important}
 body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 Inter,system-ui,sans-serif;overflow-x:clip;font-variant-numeric:tabular-nums}
@@ -86,6 +86,18 @@ body[data-modo=acad] .clinOnly,body[data-modo=clin] .acadOnly{display:none!impor
 .box{margin-top:14px;border-top:1px solid var(--line);padding-top:10px}.box summary{cursor:pointer;font-weight:600;min-height:44px;display:flex;align-items:center}
 .box .g{display:grid;grid-template-columns:repeat(auto-fill,minmax(140px,1fr));gap:12px;padding-bottom:8px}
 .box .note{font-size:13px;color:var(--mut);margin:0 0 8px}
+.phases{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:6px;margin-top:10px}.phases span{text-align:center;font-size:13px;font-weight:600;padding:8px 4px;border-radius:8px;background:var(--card);color:var(--mut);border:1px solid var(--line)}.phases span.on{background:var(--teal);color:#fff;border-color:var(--teal)}
+.live{display:grid;grid-template-columns:minmax(0,1fr);gap:4px;margin-top:10px;border:1px solid var(--line);border-radius:12px;padding:10px 12px}
+.live .vnow{display:flex;align-items:flex-end;gap:10px;margin-bottom:4px}.live .vnow b{font-size:34px;line-height:1;font-weight:800}.live .vnow span{font-size:12px;color:var(--teal);font-weight:600;line-height:1.3}
+.live .li{display:grid;grid-template-columns:24px minmax(0,1fr) auto;gap:8px;align-items:center;font-size:14px}.live .li i{width:22px;height:22px;border-radius:50%;display:grid;place-items:center;font:800 12px Inter,sans-serif;font-style:normal;color:#0c1416}.live .li b{font-size:16px}
+.cue{border-radius:12px;padding:12px 14px;margin-bottom:10px;display:grid;gap:4px;border:1px solid}.cue b{font-size:16px}.cue span{font-size:13px;color:var(--mut)}
+.cue.err{border-color:var(--mag);background:light-dark(#fdeef3,#2a1520)}.cue.lim{border-color:var(--amb);background:light-dark(#fdf5e3,#2a2212)}.cue.ok{border-color:var(--teal);background:var(--tealS)}
+.repc{display:flex;gap:8px;overflow-x:auto;padding-bottom:4px;scroll-snap-type:x proximity}.rc{flex:none;min-width:92px;scroll-snap-align:start;display:grid;gap:4px;text-align:left;padding:8px 10px;border-radius:10px;border:1px solid var(--line);background:var(--bg);color:var(--ink);font:13px Inter,sans-serif;cursor:pointer}
+.rc span{color:var(--mut)}.rc b{font-size:24px;line-height:1}.rc i{display:flex;gap:3px}.rc em{flex:1;height:6px;border-radius:2px;background:var(--line)}.rc em.ok{background:var(--teal)}.rc em.lim{background:var(--amb)}.rc em.err{background:var(--mag)}.rc.on{border:2px solid var(--teal)}
+.repd{margin-top:10px;border:1px solid var(--line);border-radius:12px;padding:12px 14px}.repd:empty{display:none}.repd h3{margin:0 0 8px;font-size:15px}
+.nums{display:grid;grid-template-columns:repeat(auto-fill,minmax(110px,1fr));gap:8px 12px}.nums span{display:block;font-size:12px;color:var(--mut)}.nums b{font-size:18px;white-space:nowrap}
+.cks{list-style:none;margin:12px 0 0;padding:0;display:grid;gap:6px}.cks li{display:grid;grid-template-columns:12px minmax(0,1fr) auto 5.5em;gap:8px;align-items:center;font-size:14px}.cks i{width:12px;height:12px;border-radius:3px;background:var(--line)}
+.cks small{display:block;color:var(--mut);font-size:12px}.cks em{font-style:normal;font-size:12px;text-align:right}.cks li.ok i{background:var(--teal)}.cks li.lim i{background:var(--amb)}.cks li.err i{background:var(--mag)}.cks li.ok em{color:var(--teal)}.cks li.lim em{color:var(--amb)}.cks li.err em{color:var(--mag)}
 </style>
 <main class="band main">
 <section>
@@ -119,12 +131,15 @@ body[data-modo=acad] .clinOnly,body[data-modo=clin] .acadOnly{display:none!impor
     </div>
     <div class="status" id="status" role="status"></div>
   </div>
+  <div class="phases" id="phases" hidden></div>
+  <div class="live" id="live" hidden></div>
   <div class="actions">
     <label class="btn pri">Gravar vídeo<input type="file" accept="video/*" capture="environment" id="fRec" hidden></label>
     <label class="btn">Escolher vídeo<input type="file" accept="video/*" id="fPick" hidden></label>
     <button class="btn" id="bCam">Câmera ao vivo</button>
     <button class="btn" id="bStop" hidden>Parar</button>
     <button class="btn" id="bReplay" hidden>Rever com marcações</button>
+    <button class="btn" id="bVid" disabled>Baixar vídeo com marcações</button>
   </div>
   <details class="box" open>
     <summary>Dados da sessão</summary>
@@ -143,7 +158,7 @@ body[data-modo=acad] .clinOnly,body[data-modo=clin] .acadOnly{display:none!impor
     <summary>Ajustes de análise</summary>
     <div class="g">
       <label class="f">Modelo<select id="oModel"><option value="lite">Leve (rápido)</option><option value="full" selected>Preciso</option></select></label>
-      <label class="f">Velocidade do vídeo<select id="oSpeed"><option value="0.5" selected>0,5× (mais quadros)</option><option value="1">1×</option></select></label>
+      <label class="f">Quadros analisados<select id="oFps"><option value="30" selected>30 por segundo (preciso)</option><option value="15">15 por segundo (rápido)</option></select></label>
       <label class="f">Câmera<select id="oCam"><option value="environment">Traseira</option><option value="user">Frontal</option></select></label>
       <label class="f">Sensibilidade<select id="oSens"><option value="1" selected>Normal</option><option value="0.6">Alta (amplitudes pequenas)</option></select></label>
     </div>
@@ -156,7 +171,7 @@ body[data-modo=acad] .clinOnly,body[data-modo=clin] .acadOnly{display:none!impor
 .kpi.hi b{color:var(--teal)}.kpi.warn b{color:var(--mag)}.kpi.lim b{color:var(--amb)}
 .res h2{margin:22px 0 8px;font-size:18px}
 .track{margin:8px 0 0;font-size:13px;color:var(--mut)}.track:empty{display:none}
-.chart{height:230px;border:1px solid var(--line);border-radius:14px;background:var(--card)}
+.chart{height:270px;cursor:pointer;border:1px solid var(--line);border-radius:14px;background:var(--card)}
 table{width:100%;border-collapse:collapse;font-size:14px}th,td{padding:8px 6px;border-bottom:1px solid var(--line);text-align:right;white-space:nowrap}th{font-size:12px;color:var(--mut);font-weight:600}th:first-child,td:first-child{text-align:left}
 .msg{min-height:22px;font-size:14px;color:var(--teal);margin:8px 0 0}
 .none{color:var(--mut);font-size:15px;padding:16px;border:1px dashed var(--line);border-radius:14px;margin:0}
@@ -169,12 +184,14 @@ table{width:100%;border-collapse:collapse;font-size:14px}th,td{padding:8px 6px;b
 </style>
 <section class="res" aria-live="polite">
   <h2 style="margin-top:0">Leituras</h2>
+  <div class="cue" id="cueR" hidden></div>
   <div class="kpis" id="kpis"></div>
   <p class="track" id="track"></p>
   <div class="sim" id="sim"></div>
+  <div id="repW"><h2>Repetições</h2><div class="repc" id="repc"></div><div class="repd" id="repd"></div></div>
   <h2 id="chartT">Ângulo ao longo do tempo</h2>
   <div class="fig chart" id="fig"><svg id="chart" role="img" aria-label="Gráfico do sinal medido ao longo do tempo"></svg></div>
-  <div id="tecW"><h2>Técnica e compensações</h2><div class="tec" id="tec"><p class="none">As checagens aparecem ao fim da análise.</p></div></div>
+  <div id="tecW"><h2>Técnica na série</h2><div class="tec" id="tec"><p class="none">As checagens aparecem ao fim da análise.</p></div></div>
   <div id="tabWrap"><h2>Repetição por repetição</h2><div id="tabw" class="scroll"><p class="none">As repetições aparecem aqui durante a análise.</p></div></div>
   <div class="actions">
     <button class="btn pri" id="bSave" disabled>Salvar sessão</button>

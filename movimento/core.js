@@ -26,6 +26,8 @@ export const PRESETS = [
     checks: [['balanco', 10, 20], ['ritmo', 1.5, 1.0]], dica: 'Câmera de lado, na altura do tronco.' },
   { id: 'flexb', m: 'acad', nome: 'Flexão de braço', view: 'lat', j: ['shoulder', 'elbow', 'wrist'], conv: 'in', rest: 'hi', fases: ['Descida', 'Subida'], conc: 1, amp: 35, alvo: 'cotovelo', bar: 'sh', barMode: 'v',
     checks: [['linhaCorpo', 10, 20], ['ritmo', 1.5, 1.0]], dica: 'Câmera de lado, no nível do chão, corpo inteiro no quadro.' },
+  { id: 'barra', m: 'acad', nome: 'Barra fixa', view: 'any', j: ['shoulder', 'elbow', 'wrist'], conv: 'in', rest: 'hi', fases: ['Subida', 'Descida'], conc: 0, amp: 40, alvo: 'cotovelo', bar: 'sh', barMode: 'v',
+    checks: [['balanco', 10, 20], ['ritmo', 1.5, 1.0]], dica: 'Câmera de costas ou de frente, parada; corpo e barra inteiros no quadro.' },
 
   { id: 'ombf', m: 'clin', nome: 'Flexão de ombro', view: 'lat', j: ['hip', 'shoulder', 'elbow'], conv: 'in', rest: 'lo', fases: ['Elevação', 'Retorno'], conc: 0, amp: 20, ref: 180, alvo: 'ombro',
     checks: [['balanco', 5, 10], ['encolher', 0.85, 0.7]], dica: 'Câmera de lado, perpendicular ao braço avaliado.' },
@@ -70,13 +72,13 @@ const median = (a) => { if (!a.length) return null; const s = [...a].sort((x, y)
 const range = (a) => (a.length ? Math.max(...a) - Math.min(...a) : null);
 
 // ponto de um lado; para 'mid', média dos lados visíveis
-function pt(f, side, k, W, H) {
+export function pt(f, side, k, W, H) {
   if (side !== 'mid') return xy(f, IDX[side][k], W, H);
   const a = xy(f, IDX.L[k], W, H), b = xy(f, IDX.R[k], W, H);
   if (a[2] >= 0.5 && b[2] >= 0.5) return mid(a, b);
   return a[2] >= b[2] ? a : b;
 }
-function trunk(f, W, H) { // inclinação do tronco (quadril → ombro) em relação à vertical
+export function trunk(f, W, H) { // inclinação do tronco (quadril → ombro) em relação à vertical
   const s = pt(f, 'mid', 'shoulder', W, H), h = pt(f, 'mid', 'hip', W, H);
   return Math.min(s[2], h[2]) < 0.5 ? null : segAng(h, s);
 }
@@ -161,7 +163,7 @@ const lvl = (v, ok, lim, dir) => (v == null ? null : dir === 'ge' ? (v >= ok ? '
 // ---------- checagens de técnica por repetição ----------
 function checkValue(id, r, frames, p, side, W, H) {
   const F = win(frames, r.t0, r.t2), fw = nearest(frames, r.tw), fr = nearest(frames, r.t0);
-  const ecc = p.conc === 0 ? r.f2 : r.f1;
+  const ecc = p.conc === 0 ? (r.volta ?? r.f2) : (r.ida ?? r.f1);
   switch (id) {
     case 'ritmo': return ecc;
     case 'troncoFundo': case 'troncoTopo': { const a = fw && trunk(fw, W, H); return a == null ? null : Math.abs(a); }
@@ -208,7 +210,7 @@ function checkValue(id, r, frames, p, side, W, H) {
 export function repChecks(r, frames, p, side, W, H) {
   return (p.checks || []).map(([id, ok, lim]) => {
     const [nome, un, dir] = CHECK_NOMES[id], v = checkValue(id, r, frames, p, side, W, H);
-    return { id, nome, un, v, lvl: lvl(v, ok, lim, dir), alvo: (dir === 'ge' ? '≥ ' : '≤ ') + ok + (un === '°' ? '°' : ' ' + un) };
+    return { id, nome, un, v, lvl: lvl(v, ok, lim, dir), alvo: (dir === 'ge' ? '≥ ' : '≤ ') + String(ok).replace('.', ',') + (un === '°' ? '°' : ' ' + un) };
   });
 }
 export const nota = (checks) => { const c = checks.filter((x) => x.lvl); if (!c.length) return null; return Math.max(0, 100 - c.reduce((s, x) => s + (x.lvl === 'lim' ? 15 : x.lvl === 'err' ? 35 : 0), 0)); };
@@ -351,9 +353,69 @@ export function stats(reps, p, series) {
   if (n >= 3) { s.dDur = (reps[n - 1].d / reps[0].d - 1) * 100; s.dRom = (reps[n - 1].rom / reps[0].rom - 1) * 100; }
   if (p.ref && s.peak != null) s.pRef = s.peak / p.ref * 100;
   if (p.sts && n >= 5) s.t5 = reps[4].t2 - reps[0].t0;
+  if (reps.some((r) => r.ida != null)) { s.ida = avg(reps.map((r) => r.ida ?? r.f1)); s.pausa = avg(reps.map((r) => r.pausa ?? 0)); s.volta = avg(reps.map((r) => r.volta ?? r.f2)); }
   const notas = reps.map((r) => r.nota).filter((v) => v != null); s.nota = avg(notas);
   const vm = reps.map((r) => r.vel && r.vel.mMed).filter((v) => v != null), va = reps.map((r) => r.vel && r.vel.angMed).filter((v) => v != null);
   if (vm.length) { s.vMed = avg(vm); s.vPerda = vm.length >= 2 ? (Math.max(...vm) - vm[vm.length - 1]) / Math.max(...vm) * 100 : null; }
   if (va.length) { s.angMed = avg(va); if (!vm.length && va.length >= 2) s.vPerda = (Math.max(...va) - va[va.length - 1]) / Math.max(...va) * 100; }
   return s;
+}
+
+// ---------- fases detalhadas: base → ida → pausa no pico → volta ----------
+export function fasesDetalhadas(r, series) {
+  const S = series.filter((x) => x.t >= r.t0 - 0.01 && x.t <= r.t2 + 0.01);
+  if (S.length < 4) { r.ida = r.f1; r.volta = r.f2; r.pausa = 0; return r; }
+  const tol = Math.max(2, r.rom * 0.05), rest2 = r.rest2 ?? r.rest;
+  let leave = r.t0, arrive = r.t2, h0 = r.tw, h1 = r.tw;
+  for (const x of S) if (x.t <= r.tw && Math.abs(x.a - r.rest) <= tol) leave = x.t;
+  for (let i = S.length - 1; i >= 0; i--) if (S[i].t >= r.tw && Math.abs(S[i].a - rest2) <= tol) arrive = S[i].t;
+  const iw = S.findIndex((x) => x.t >= r.tw);
+  for (let i = iw; i >= 0 && Math.abs(S[i].a - r.work) <= tol; i--) h0 = S[i].t;
+  for (let i = iw; i < S.length && i >= 0 && Math.abs(S[i].a - r.work) <= tol; i++) h1 = S[i].t;
+  r.leave = leave; r.arrive = arrive; r.h0 = h0; r.h1 = h1;
+  r.ida = Math.max(0, h0 - leave); r.pausa = Math.max(0, h1 - h0); r.volta = Math.max(0, arrive - h1);
+  return r;
+}
+
+// ---------- deslocamento do ponto da barra (cm acima do ponto mais baixo) e velocidade (m/s, + subindo) ----------
+export function deslocamento(frames, p, side, W, H, mpp, ja = -Infinity, jb = Infinity) {
+  if (!mpp || !p.bar) return null;
+  const k = p.bar === 'sh' ? 'shoulder' : 'wrist', raw = [];
+  for (const f of frames) { const q = pt(f, p.bar === 'wr' ? 'mid' : side, k, W, H); if (q[2] >= 0.5) raw.push({ t: f.t, y: q[1], x: q[0] }); }
+  if (raw.length < 5) return null;
+  for (let i = 0; i < raw.length; i++) { const a = raw[Math.max(0, i - 1)], b = raw[i], c = raw[Math.min(raw.length - 1, i + 1)]; b.ys = (a.y + b.y + c.y) / 3; }
+  const base = raw.filter((r) => r.t >= ja && r.t <= jb), maxY = Math.max(...(base.length ? base : raw).map((r) => r.ys));
+  const out = raw.map((r) => ({ t: r.t, a: (maxY - r.ys) * mpp * 100, x: r.x, y: r.y }));
+  for (let i = 0; i < out.length; i++) { const a = out[Math.max(0, i - 2)], b = out[Math.min(out.length - 1, i + 2)]; out[i].v = b.t > a.t ? (b.a - a.a) / 100 / (b.t - a.t) : 0; }
+  return out;
+}
+
+// ---------- a correção mais importante da série ----------
+const DICA = {
+  ritmo: (v, ok) => `Desça mais devagar: ${fmt(v, 1)} s na volta, alvo ${String(ok).replace('.', ',')}–2 s`,
+  troncoFundo: (v, ok) => `Tronco inclina ${fmt(v)}° no fundo; mantenha até ${ok}°`,
+  troncoTopo: (v, ok) => `Tronco inclina ${fmt(v)}° para trás no topo; mantenha até ${ok}°`,
+  balanco: (v, ok) => `Tronco balança ${fmt(v)}° na repetição; segure em até ${ok}°`,
+  linhaCorpo: (v, ok) => `Corpo sai da linha (${fmt(v)}°); mantenha a prancha em até ${ok}°`,
+  quadrilPrimeiro: (v) => `Quadril sobe ${fmt(v, 1)}× mais rápido que o ombro; suba os dois juntos`,
+  valgo: (v, ok) => `Joelho cai para dentro (${fmt(v)}°); alinhe com o pé, alvo até ${ok}°`,
+  assimetria: (v, ok) => `Quadril desloca ${fmt(v)}% para um lado; alvo até ${ok}%`,
+  encolher: (v) => `Ombro sobe na elevação (${fmt(v * 100)}% da distância orelha–ombro); deprima a escápula`,
+  coxaFixa: (v, ok) => `Coxa se move ${fmt(v)}°; estabilize o quadril (alvo até ${ok}°)`,
+  bracoFixo: (v, ok) => `Braço sai da posição ${fmt(v)}°; cotovelo junto ao tronco (alvo até ${ok}°)`,
+};
+const fmt = (v, d = 0) => (Math.round(v * 10 ** d) / 10 ** d).toLocaleString('pt-BR');
+export function dicaPrincipal(reps, p) {
+  const R = reps.filter((r) => r.checks && r.checks.length);
+  if (!R.length) return null;
+  let best = null;
+  R[0].checks.forEach((c0, i) => {
+    const vals = R.map((r) => r.checks[i]).filter((c) => c.lvl && c.v != null);
+    const peso = vals.reduce((a, c) => a + (c.lvl === 'err' ? 3 : c.lvl === 'lim' ? 1 : 0), 0);
+    if (!peso) return;
+    const ruins = vals.filter((c) => c.lvl !== 'ok').map((c) => c.v).sort((a, b) => a - b), med = ruins[ruins.length >> 1];
+    const lim = (p.checks.find((c) => c[0] === c0.id) || [])[1];
+    if (!best || peso > best.peso) best = { id: c0.id, peso, nivel: vals.some((c) => c.lvl === 'err') ? 'err' : 'lim', texto: DICA[c0.id] ? DICA[c0.id](med, lim) : c0.nome, reps: vals.filter((c) => c.lvl !== 'ok').length, total: R.length };
+  });
+  return best || { id: 'ok', nivel: 'ok', texto: 'Boa série: todas as checagens dentro do alvo.', reps: 0, total: R.length };
 }
