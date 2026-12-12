@@ -686,5 +686,6 @@ window.addEventListener('error', (e) => status('Erro: ' + e.message));
 window.addEventListener('unhandledrejection', (e) => status('Erro: ' + ((e.reason && e.reason.message) || e.reason)));
 
 modo = ls.get('fvmov-modo', 'acad') === 'clin' ? 'clin' : 'acad';
+{ const qm = new URLSearchParams(location.search).get('modo'); if (qm === 'acad' || qm === 'clin') modo = qm; }
 lerRx(); setModo(modo); rxBanner(); evoFill();
 $('kpis').innerHTML = ['repetições', 'duração média', 'fases', 'amplitude média', 'valor-alvo', 'velocidade'].map((l) => K('–', l)).join('');

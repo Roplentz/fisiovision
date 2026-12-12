@@ -22,6 +22,17 @@ Protótipo de visão computacional para academias e clínicas de fisioterapia, e
 
 Arquivos: `index.html` (interface), `app.js` (câmera, interface, histórico, PDF), `painel.js` (painel do vídeo exportado), `core.js` (análise pura, testável em Node), `sw.js`, `manifest.webmanifest`, `icons/`.
 
+## Avaliação postural por fotos (`postura.html`)
+
+Aba **Postura**. Quatro fotos — frente, perfil esquerdo, perfil direito e costas — tiradas com **captura guiada por voz** (o app confere corpo inteiro, distância, vista certa e se a pessoa está parada, e dispara sozinho após 3 s) ou enviadas da galeria.
+
+- **Frente/costas:** desnível dos ombros, inclinação lateral da pelve e da cabeça, desvio lateral da cabeça e do tronco, alinhamento dos joelhos (valgo/varo), diferença aparente de comprimento das pernas, deslocamento do quadril sobre os pés, proporção ombros/quadril.
+- **Perfis:** cabeça à frente do ombro, ombro à frente do quadril, inclinação do tronco, posição frente–trás da pelve, joelho em hiperextensão/flexo, alinhamento vertical do corpo, com fio de prumo e distâncias em cm (calibradas pela altura).
+- **Resultado:** nota postural 0–100 e por região (radar), mapa do corpo clicável com medida, direção, faixa e significado, fotos anotadas sobre grade de 10 cm, tabela completa, plano de ação com exercícios (sugestões para revisão profissional), nota do profissional e data da próxima avaliação.
+- **Evolução:** nota ao longo do tempo com a próxima avaliação marcada e comparação item a item com a avaliação anterior. O histórico guarda só as medidas, não as fotos. PDF com fotos anotadas.
+
+Arquivos: `postura.html`, `postura.js` (captura, interface, PDF) e `posturaCore.js` (medidas puras). Engenharia reversa da função "Body Scan Pro" (VAPOR+PAPOR) vista em vídeo; não reproduz as estimativas de gordura e músculo por foto, que não têm base validada.
+
 ## Como funciona
 
 MediaPipe Pose Landmarker (`@mediapipe/tasks-vision` 1.2.3, via jsDelivr) roda no navegador; o modelo vem do repositório público do Google. O vídeo não sai do aparelho. O histórico fica no `localStorage` do navegador.

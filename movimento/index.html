@@ -46,6 +46,7 @@ body[data-modo=acad] .clinOnly,body[data-modo=clin] .acadOnly{display:none!impor
 .seg{display:inline-flex;border:1px solid var(--line);border-radius:12px;padding:4px;background:var(--card)}
 .seg button{min-height:44px;padding:0 18px;border:0;border-radius:9px;background:none;color:var(--ink);font:600 15px Inter,sans-serif;cursor:pointer}
 .seg button[aria-selected=true]{background:var(--teal);color:#fff}
+.seg .segl{min-height:44px;display:flex;align-items:center;padding:0 18px;border-radius:9px;color:var(--ink);font:600 15px Inter,sans-serif;text-decoration:none}
 .topr{display:grid;gap:10px;justify-items:end}.inst{font-size:13px;color:var(--mut);margin:0;max-width:34ch;text-align:right}
 @media(max-width:600px){.topr{justify-items:start}.inst{text-align:left}}
 .rx{margin:0 max(4vw,16px);margin-top:16px;padding:14px 16px;border-radius:14px;background:var(--tealS);border:1px solid var(--teal);display:grid;gap:8px}
@@ -60,6 +61,7 @@ body[data-modo=acad] .clinOnly,body[data-modo=clin] .acadOnly{display:none!impor
     <div class="seg" role="tablist" aria-label="Modo">
       <button role="tab" id="mAcad" aria-selected="true">Academia</button>
       <button role="tab" id="mClin" aria-selected="false">Clínica</button>
+      <a class="segl" href="postura.html">Postura</a>
     </div>
     <button class="btn pri" id="bInst" hidden>Instalar app</button>
     <p class="inst" id="iosInst" hidden>No iPhone: toque em Compartilhar e depois em <b>Adicionar à Tela de Início</b>.</p>
