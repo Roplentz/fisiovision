@@ -1,0 +1,10 @@
+import {test} from 'node:test';
+import assert from 'node:assert/strict';
+import {exportStoryboard} from '../src/integrations/fisiotube.mjs';
+const scene={duration:5,narration:'Exemplo didático',visual:'Modelo anatômico'};
+const base={title:'Anatomia',scenes:[scene,scene]};
+test('timeline',()=>{const x=exportStoryboard(base);assert.equal(x.duration,10);assert.equal(x.scenes[1].start,5)});
+test('vertical',()=>assert.equal(exportStoryboard(base).height,1920));
+test('horizontal',()=>assert.equal(exportStoryboard({...base,format:'horizontal'}).width,1920));
+test('invalid duration',()=>assert.throws(()=>exportStoryboard({...base,scenes:[{...scene,duration:0}]})));
+test('review and cost guard',()=>{const x=exportStoryboard(base);assert.equal(x.paidGenerationAllowed,false);assert.equal(x.referencesVerified,false);assert.equal(x.requiresReview,true)});

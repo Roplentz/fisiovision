@@ -1,0 +1,10 @@
+import {test} from 'node:test';
+import assert from 'node:assert/strict';
+import {frame} from '../src/simulation/stim.mjs';
+const base={mode:'NMES',time:1,frequency:35,pulseWidthUs:300};
+test('NMES active envelope',()=>assert.equal(frame(base).illustrativeContraction,1));
+test('off phase',()=>assert.equal(frame({...base,time:4}).illustrativeContraction,0));
+test('sensory TENS scenario',()=>assert.equal(frame({...base,mode:'TENS'}).illustrativeContraction,0));
+test('FES movement',()=>assert.equal(frame({...base,mode:'FES'}).illustrativeMovement,1));
+test('invalid frequency',()=>assert.throws(()=>frame({...base,frequency:0}),RangeError));
+test('invalid duty',()=>assert.throws(()=>frame({...base,pulseWidthUs:1e6}),RangeError));

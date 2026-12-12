@@ -1,6 +1,6 @@
 {
   "name": "@fisiohub/fisiovision-engine",
-  "version": "0.18.0",
+  "version": "0.19.0",
   "private": true,
   "type": "module",
   "scripts": {
@@ -8,17 +8,33 @@
     "test:run": "vitest run",
     "typecheck": "tsc --noEmit",
     "build": "tsc -p tsconfig.build.json",
-    "ci": "npm run typecheck && npm run test:run && npm run build",
+    "ci": "npm run typecheck && npm run test:run && npm run test:anatomy && npm run build",
     "start:api": "node dist/http-entry.js",
     "test:e2e": "vitest run tests/sprint16.e2e.test.ts",
     "benchmark:multimodel": "node dist/multimodel-entry.js",
     "dataset:keraal": "node scripts/download-keraal-sample.mjs",
     "dataset:open-pilates": "node scripts/download-open-media.mjs",
-    "start:worker": "node dist/worker-entry.js"
+    "start:worker": "node dist/worker-entry.js",
+    "test:packages": "vitest run packages",
+    "test:anatomy": "node --test apps/anatomy/tests/*.test.mjs"
   },
   "devDependencies": {
     "typescript": "^5.8.3",
     "vitest": "^3.2.4",
-    "@types/node": "^22.16.5"
+    "@types/node": "^22.16.5",
+    "zod": "^4.4.3"
+  },
+  "exports": {
+    "./motion-core": "./packages/motion-core/src/index.ts",
+    "./fmip-core": "./packages/fmip-core/src/index.ts",
+    "./package.json": "./package.json"
+  },
+  "peerDependencies": {
+    "zod": "^4.4.3"
+  },
+  "peerDependenciesMeta": {
+    "zod": {
+      "optional": true
+    }
   }
 }
